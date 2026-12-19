@@ -1,0 +1,64 @@
+---
+layout: default
+---
+
+{% capture markdown %}
+{% include_relative README.md %}
+{% endcapture %}
+
+<div id="prompts">
+    {{ markdown | markdownify }}
+</div>
+
+<textarea id="source" hidden>{{ markdown | escape }}</textarea>
+
+<style>
+    #prompts h2 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .copy-btn {
+        padding: 6px 12px;
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        background: #f6f8fa;
+        color: #24292f;
+        cursor: pointer;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+        background: #eaeef2;
+    }
+</style>
+
+<script>
+    const markdown = document.getElementById("source").value;
+    const sections = markdown.split(/^##[ \t]+.*$/m).slice(1);
+
+    document.querySelectorAll("#prompts h2").forEach((heading, index) => {
+        const button = document.createElement("button");
+
+        button.className = "copy-btn";
+        button.textContent = "Copy";
+
+        button.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(sections[index].trim());
+                button.textContent = "Copied!";
+            } catch {
+                button.textContent = "Copy failed";
+            }
+
+            setTimeout(() => {
+                button.textContent = "Copy";
+            }, 1500);
+        });
+
+        heading.appendChild(button);
+    });
+</script>
