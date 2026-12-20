@@ -6,8 +6,10 @@ layout: default
 {% include_relative README.md %}
 {% endcapture %}
 
+{% assign rendered = markdown | replace: '<!-- copy:start -->', '<div class="copy-marker" hidden></div>' | remove: '<!-- copy:end -->' %}
+
 <div id="prompts">
-    {{ markdown | markdownify }}
+    {{ rendered | markdownify }}
 </div>
 
 <textarea id="source" hidden>{{ markdown | escape }}</textarea>
@@ -39,26 +41,36 @@ layout: default
         color: #e6edf3;
     }
 
-    #prompts h2 {
+    .markdown-body div.highlighter-rouge,
+    .markdown-body div.highlight {
+        background: transparent;
+    }
+
+    #prompts .copy-heading {
         display: flex;
         align-items: center;
-        justify-content: flex-start;
         gap: 12px;
     }
 
-    #prompts h2 .copy-btn {
+    #prompts .copy-heading .copy-btn {
         margin-left: auto;
-        flex-shrink: 0;
-        min-width: 80px;
         order: 1;
     }
 
-    #prompts h2 .anchorjs-link {
+    #prompts .copy-heading .anchorjs-link {
         flex-shrink: 0;
         order: 2;
     }
 
+    .copy-toolbar {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 8px;
+    }
+
     .copy-btn {
+        flex-shrink: 0;
+        min-width: 80px;
         padding: 6px 12px;
         border: 1px solid #30363d;
         border-radius: 6px;
@@ -72,36 +84,56 @@ layout: default
     .copy-btn:hover {
         background: #30363d;
     }
-
-    .markdown-body div.highlighter-rouge,
-    .markdown-body div.highlight {
-        background: transparent;
-    }
 </style>
 
 <script>
     const markdown = document.getElementById("source").value;
-    const sections = markdown.split(/^##[ \t]+.*$/m).slice(1);
 
-    document.querySelectorAll("#prompts h2").forEach((heading, index) => {
-        const button = document.createElement("button");
+    const prompts = Array.from(
+        markdown.matchAll(/^[ \t]*<!-- copy:start -->[ \t]*\r?\n([\s\S]*?)^[ \t]*<!-- copy:end -->[ \t]*\r?$/gm),
+        match => match[1].trim()
+    );
 
-        button.className = "copy-btn";
-        button.textContent = "Copy";
+    const markers = document.querySelectorAll("#prompts .copy-marker");
 
-        button.addEventListener("click", async () => {
-            try {
-                await navigator.clipboard.writeText(sections[index].trim());
-                button.textContent = "Copied!";
-            } catch {
-                button.textContent = "Copy failed";
+    if (markers.length !== prompts.length) {
+        console.error("Copy markers do not match the prompt blocks.");
+    } else {
+        markers.forEach((marker, index) => {
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "copy-btn";
+            button.textContent = "Copy";
+
+            let resetTimer;
+
+            button.addEventListener("click", async () => {
+                clearTimeout(resetTimer);
+
+                try {
+                    await navigator.clipboard.writeText(prompts[index]);
+                    button.textContent = "Copied!";
+                } catch {
+                    button.textContent = "Copy failed";
+                }
+
+                resetTimer = setTimeout(() => {
+                    button.textContent = "Copy";
+                }, 1500);
+            });
+
+            const heading = marker.previousElementSibling;
+
+            if (heading && heading.matches("h1, h2, h3, h4, h5, h6")) {
+                heading.classList.add("copy-heading");
+                heading.appendChild(button);
+                marker.remove();
+            } else {
+                marker.hidden = false;
+                marker.classList.add("copy-toolbar");
+                marker.appendChild(button);
             }
-
-            setTimeout(() => {
-                button.textContent = "Copy";
-            }, 1500);
         });
-
-        heading.appendChild(button);
-    });
+    }
 </script>
