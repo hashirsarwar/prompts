@@ -8,15 +8,28 @@ Explore this repository and identify:
 - Key modules and their responsibilities
 - Conventions and patterns used in the project
 
-#### Optional:
-Explain [specific business operation]'s workflow briefly and provide a UML sequence diagram for it using Mermaid syntax.
+`[If workflow is clear]`
+Explain [specific business operation]'s workflow briefly and provide a UML sequence diagram for it using valid Mermaid syntax.
+
+`[Else]`
+### Follow-up prompt
+
+Review the [task description / user story / bug description] below, identify the relevant workflow within the project that I should focus on, and provide a UML sequence diagram of that workflow using valid Mermaid syntax.
+
+````
+[task description / user story / bug description]
+````
+
+Do not propose solutions or implementation changes yet.
 
 ## 2. Task analysis and planning (plan mode)
 
-Act as a senior .NET engineer and analyse this task:
+### 2A. New feature
+
+Act as a senior .NET engineer and analyse this [task description / user story]:
 
 ````
-[Task specification / User story]
+[task description / user story]
 ````
 
 Identify:
@@ -28,16 +41,40 @@ Identify:
 
 Provide an incremental implementation plan for the task.
 
+### 2B. Major bug fix
+
+Act as a senior .NET engineer and analyse the following bug description:
+
+````
+[bug description]
+````
+
+Create a plan to resolve the bug, covering the following areas:
+
+Bug analysis:
+- Establish the expected versus actual behaviour.
+- Provide clear and actionable reproduction steps.
+- Trace the relevant execution flows and identify affected components.
+
+Root cause investigation:
+- Investigate and validate the root cause.
+- Assess the impact on related functionality.
+
+Implementation plan:
+- Propose a minimal and maintainable fix that addresses the root cause.
+- Identify edge cases, regression risks and test scenarios to verify the fix.
+- Provide an incremental implementation plan.
+
 ## 3. Task implementation
 
 I approve the plan. Proceed with implementation.
 
-#### If no `AGENTS.md`:
+`[If no AGENTS.md]`
 During implementation:
 - Follow the existing project conventions.
 - Apply clean code principles (SOLID, DRY, KISS) where appropriate.
 
-#### Else:
+`[Else]`
 Follow all applicable instructions in `AGENTS.md` during implementation.
 
 Upon completion:
@@ -50,10 +87,10 @@ Upon completion:
 
 Act as an independent senior .NET code reviewer.
 
-Review the changes against the following task:
+Review the changes against the following [task description / user story / bug description]:
 
 ````
-[Task specification / User story]
+[task description / user story / bug description]
 ````
 
 Use `git diff` to inspect the changes.
@@ -73,7 +110,7 @@ Report actionable findings in order of severity, and recommended fixes.
 The following issue was identified in an independent code review:
 
 ````
-[Issue description]
+[issue description]
 ````
 
 Validate the finding, identify its root cause, and propose a minimal fix and corresponding regression tests.
