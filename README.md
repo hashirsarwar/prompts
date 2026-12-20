@@ -9,9 +9,11 @@ Explore this repository and identify:
 - Conventions and patterns used in the project
 
 **If workflow is clear:**
+
 Explain [specific business operation]'s workflow briefly and provide a UML sequence diagram for it using valid Mermaid syntax.
 
 **If workflow is unclear:**
+
 ### Follow-up prompt
 
 Review the [task description / user story / bug description] below, identify the relevant workflow within the project that I should focus on, and provide a UML sequence diagram of that workflow using valid Mermaid syntax.
@@ -70,11 +72,13 @@ Implementation plan:
 I approve the plan. Proceed with implementation.
 
 **If `AGENTS.md` does not exist:**
+
 During implementation:
 - Follow the existing project conventions.
 - Apply clean code principles (SOLID, DRY, KISS) where appropriate.
 
 **If `AGENTS.md` exists:**
+
 Follow all applicable instructions in `AGENTS.md` during implementation.
 
 Upon completion:
