@@ -15,9 +15,9 @@ Explain [specific business operation]'s workflow briefly and provide a UML seque
 
 Act as a senior .NET engineer and analyse this task:
 
-```
+````
 [Task specification / User story]
-```
+````
 
 Identify:
 - Functional and non-functional requirements
@@ -52,9 +52,9 @@ Act as an independent senior .NET code reviewer.
 
 Review the changes against the following task:
 
-```
+````
 [Task specification / User story]
-```
+````
 
 Use `git diff` to inspect the changes.
 
@@ -72,8 +72,8 @@ Report actionable findings in order of severity, and recommended fixes.
 
 The following issue was identified in an independent code review:
 
-```
+````
 [Issue description]
-```
+````
 
 Validate the finding, identify its root cause, and propose a minimal fix and corresponding regression tests.
