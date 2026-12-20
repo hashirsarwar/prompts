@@ -2,6 +2,8 @@
 
 ## 1. Repository exploration
 
+<!-- copy:start -->
+
 Explore this repository and identify:
 
 - Overall architecture, tech stack, testing strategy
@@ -12,9 +14,13 @@ Explore this repository and identify:
 
 Explain [specific business operation]'s workflow briefly and provide a UML sequence diagram for it using valid Mermaid syntax.
 
+<!-- copy:end -->
+
 **If workflow is unclear:**
 
 ### Follow-up prompt
+
+<!-- copy:start -->
 
 Review the [task description / user story / bug description] below, identify the relevant workflow within the project that I should focus on, and provide a UML sequence diagram of that workflow using valid Mermaid syntax.
 
@@ -24,9 +30,13 @@ Review the [task description / user story / bug description] below, identify the
 
 Do not propose solutions or implementation changes yet.
 
+<!-- copy:end -->
+
 ## 2. Task analysis and planning (plan mode)
 
 ### 2A. New feature
+
+<!-- copy:start -->
 
 Act as a senior .NET engineer and analyse this [task description / user story]:
 
@@ -43,7 +53,11 @@ Identify:
 
 Provide an incremental implementation plan for the task.
 
+<!-- copy:end -->
+
 ### 2B. Major bug fix
+
+<!-- copy:start -->
 
 Act as a senior .NET engineer and analyse the following bug description:
 
@@ -67,7 +81,11 @@ Implementation plan:
 - Identify edge cases, regression risks and test scenarios to verify the fix.
 - Provide an incremental implementation plan.
 
+<!-- copy:end -->
+
 ## 3. Task implementation
+
+<!-- copy:start -->
 
 I approve the plan. Proceed with implementation.
 
@@ -87,7 +105,11 @@ Upon completion:
 - Provide manual validation steps.
 - Identify any outstanding issues or limitations.
 
+<!-- copy:end -->
+
 ## 4. Review (separate session)
+
+<!-- copy:start -->
 
 Act as an independent senior .NET code reviewer.
 
@@ -109,7 +131,11 @@ Focus on:
 
 Report actionable findings in order of severity, and recommended fixes.
 
+<!-- copy:end -->
+
 ## 5. Post-review fixes (plan mode)
+
+<!-- copy:start -->
 
 The following issue was identified in an independent code review:
 
@@ -118,3 +144,5 @@ The following issue was identified in an independent code review:
 ````
 
 Validate the finding, identify its root cause, and propose a minimal fix and corresponding regression tests.
+
+<!-- copy:end -->
